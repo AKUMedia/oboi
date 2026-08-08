@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OboiMinsk.by — Фотообои на стену в Минске под заказ по вашим размерам</title>
+<meta name="description" content="Фотообои под заказ по вашим размерам с 2007 года. Онлайн-калькулятор стоимости, примерка своей картинки в интерьере, 7 текстур. Доставка по Минску бесплатно, по Беларуси — 10 руб.">
+<meta name="keywords" content="фотообои минск, фотообои под заказ, фотообои на стену, купить фотообои беларусь, 3д фотообои, фотопанно">
+<link rel="canonical" href="https://oboiminsk.by/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="OboiMinsk.by — Фотообои под заказ по вашим размерам">
+<meta property="og:description" content="Калькулятор стоимости, примерка в интерьере, доставка по Беларуси. С 2007 года.">
+<meta property="og:url" content="https://oboiminsk.by/">
+<meta property="og:locale" content="ru_BY">
+<meta name="theme-color" content="#0F1013">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Store",
+  "name":"OboiMinsk.by",
+  "description":"Фотообои под заказ по индивидуальным размерам в Минске и по всей Беларуси с 2007 года.",
+  "url":"https://oboiminsk.by/",
+  "telephone":"+375444716607",
+  "priceRange":"от 25 BYN/м²",
+  "foundingDate":"2007",
+  "address":{"@type":"PostalAddress","addressLocality":"Минск","addressCountry":"BY","streetAddress":"ул. Олешева 5-2-52"},
+  "openingHours":"Mo-Sa 09:00-19:00",
+  "paymentAccepted":"Наличные, ЕРИП Расчёт, Visa, MasterCard, Белкарт"
+}
+</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        ink: '#0F1013',
+        coal: '#17191E',
+        line: 'rgba(255,255,255,.08)',
+        paper: '#F4F2EE',
+        card: '#FFFFFF',
+        brand: '#D22B2B',
+        brandDark: '#B01F1F',
+        muted: '#8A8D96',
+      },
+      fontFamily: {
+        display: ['Unbounded', 'sans-serif'],
+        body: ['Inter', 'sans-serif'],
+      },
+    }
+  }
+}
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: #0F1013; color: #EDEDEF; }
+  .font-display { font-family: 'Unbounded', sans-serif; letter-spacing: -0.01em; }
+
+  /* Showroom light sections */
+  .showroom { background: #F4F2EE; color: #17191E; }
+
+  /* Glass */
+  .glass { background: rgba(23,25,30,.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+
+  /* Hero wall crossfade */
+  .wall-slide { position:absolute; inset:0; background-size:cover; background-position:center; opacity:0; transition: opacity 1.2s ease; }
+  .wall-slide.active { opacity:1; }
+
+  /* Product image hover */
+  .p-card img { transition: transform .5s ease; }
+  .p-card:hover img { transform: scale(1.04); }
+
+  /* Texture chip */
+  .tex-chip { border:2px solid transparent; cursor:pointer; transition: border-color .15s, transform .15s; }
+  .tex-chip.selected { border-color:#D22B2B; }
+  .tex-chip:hover { transform: translateY(-2px); }
+
+  /* Procedural fabric/plaster textures (placeholders until real photos) */
+  .tex-swatch { position:relative; background:#D8D3CA; }
+  .tex-canvas { background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.05) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.05) 0 1px, transparent 1px 3px), #D6D1C7; }
+  .tex-bark { background:
+    repeating-linear-gradient(88deg, rgba(0,0,0,.08) 0 2px, transparent 2px 7px),
+    linear-gradient(180deg,#DBD6CC,#CDC7BB); }
+  .tex-plaster { background:
+    radial-gradient(circle at 30% 20%, rgba(255,255,255,.4), transparent 40%),
+    radial-gradient(circle at 70% 80%, rgba(0,0,0,.06), transparent 45%),
+    linear-gradient(135deg,#DDD8CE,#CBC5B9); }
+  .tex-stone { background:
+    radial-gradient(circle at 20% 30%, rgba(0,0,0,.10) 0 3px, transparent 4px),
+    radial-gradient(circle at 60% 60%, rgba(0,0,0,.08) 0 4px, transparent 5px),
+    radial-gradient(circle at 80% 20%, rgba(0,0,0,.09) 0 2px, transparent 3px),
+    linear-gradient(135deg,#D5CFC4,#C0B9AC); }
+  .tex-winter { background:
+    repeating-linear-gradient(45deg, rgba(0,0,0,.04) 0 2px, transparent 2px 9px),
+    repeating-linear-gradient(-45deg, rgba(0,0,0,.04) 0 2px, transparent 2px 9px),#DEDAD1; }
+  .tex-sand { background:
+    radial-gradient(circle, rgba(0,0,0,.07) 0 1px, transparent 1px) 0 0/5px 5px,
+    linear-gradient(135deg,#DAD4C9,#C6BFB2); }
+
+  /* Inputs */
+  .field { width:100%; border-radius:.75rem; border:1px solid #DAD6CE; background:#fff; padding:.7rem 1rem; color:#17191E; outline:none; transition:border-color .15s, box-shadow .15s; }
+  .field:focus { border-color:#D22B2B; box-shadow:0 0 0 3px rgba(210,43,43,.12); }
+  .field-dark { background:#17191E; border:1px solid rgba(255,255,255,.12); color:#EDEDEF; }
+  .field-dark:focus { border-color:#D22B2B; }
+
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; border-radius:.85rem; font-weight:600; padding:.8rem 1.6rem; transition: background .15s, transform .1s, box-shadow .15s; cursor:pointer; }
+  .btn:active { transform: translateY(1px); }
+  .btn-brand { background:#D22B2B; color:#fff; box-shadow:0 8px 24px rgba(210,43,43,.28); }
+  .btn-brand:hover { background:#B01F1F; }
+  .btn-ghost { border:1px solid rgba(255,255,255,.18); color:#EDEDEF; }
+  .btn-ghost:hover { background:rgba(255,255,255,.06); }
+  .btn-ghost-dark { border:1px solid #D6D2C9; color:#17191E; }
+  .btn-ghost-dark:hover { background:#fff; }
+
+  /* Modal */
+  .modal-bg { position:fixed; inset:0; background:rgba(10,10,12,.65); backdrop-filter: blur(6px); z-index:80; display:flex; align-items:center; justify-content:center; padding:1rem; }
+
+  /* Toast */
+  #toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(20px); opacity:0; transition:.3s; z-index:90; pointer-events:none; }
+  #toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+  /* Room preview scene */
+  .room { position:relative; overflow:hidden; border-radius:1rem; aspect-ratio:16/10; background:#E9E5DD; }
+  .room .wall { position:absolute; inset:0 0 22% 0; background:#DDD8CF center/cover no-repeat; }
+  /* subtle light gradient over wallpaper so it reads as a lit wall, not a flat sticker */
+  .room .wall::after { content:''; position:absolute; inset:0; background:linear-gradient(120deg, rgba(255,255,255,.18), transparent 35%, rgba(0,0,0,.10)); pointer-events:none; }
+  .room .floor { position:absolute; left:0; right:0; bottom:0; height:22%; background:linear-gradient(#C9BFAF,#B4A78F); }
+  .room .baseboard { position:absolute; left:0; right:0; bottom:22%; height:1.6%; background:#F7F5F1; box-shadow:0 2px 4px rgba(0,0,0,.15); }
+  .room .shadow-band { position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,.10), transparent 18%, transparent 70%, rgba(0,0,0,.08)); pointer-events:none; }
+  .room svg.furniture { position:absolute; left:0; right:0; bottom:0; width:100%; height:100%; pointer-events:none; }
+  .room .placeholder-hint { position:absolute; inset:0 0 22% 0; display:flex; align-items:center; justify-content:center; color:#9A968C; font-size:.85rem; text-align:center; padding:1rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation:none !important; transition:none !important; }
+  }
+  :focus-visible { outline:2px solid #D22B2B; outline-offset:2px; }
+</style>
+</head>
+<body class="font-body antialiased">
+
+<!-- ===================== HEADER ===================== -->
+<header class="fixed top-0 inset-x-0 z-50 glass border-b border-line">
+  <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+    <a href="#/" class="flex items-center gap-2.5 shrink-0">
+      <span class="w-9 h-9 rounded-full border-[3px] border-brand flex items-center justify-center">
+        <span class="w-3.5 h-3.5 rounded-full bg-white"></span>
+      </span>
+      <span class="font-display font-600 text-sm sm:text-base">OboiMinsk<span class="text-brand">.by</span></span>
+    </a>
+    <nav class="hidden md:flex items-center gap-6 text-sm text-[#C9CAD0]">
+      <a href="#/catalog" class="hover:text-white transition-colors">Каталог</a>
+      <a href="#/preview" class="hover:text-white transition-colors">Примерка</a>
+      <a href="#/delivery" class="hover:text-white transition-colors">Доставка и оплата</a>
+      <a href="#/reviews" class="hover:text-white transition-colors">Отзывы</a>
+      <a href="#/about" class="hover:text-white transition-colors">О нас</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <a href="tel:+375444716607" class="hidden lg:block text-sm text-[#C9CAD0] hover:text-white transition-colors">+375 (44) 471-66-07</a>
+      <a href="#/cart" class="relative btn btn-ghost !px-3 !py-2" aria-label="Корзина">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span id="cartCount" class="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-brand text-white text-[11px] font-bold hidden items-center justify-center">0</span>
+      </a>
+      <button id="burger" class="md:hidden btn btn-ghost !px-3 !py-2" aria-label="Меню">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobileNav" class="md:hidden hidden border-t border-line glass">
+    <nav class="px-4 py-3 flex flex-col gap-1 text-[#C9CAD0]">
+      <a href="#/catalog" class="py-2.5 px-2 rounded-lg hover:bg-white/5">Каталог</a>
+      <a href="#/preview" class="py-2.5 px-2 rounded-lg hover:bg-white/5">Примерка в интерьере</a>
+      <a href="#/delivery" class="py-2.5 px-2 rounded-lg hover:bg-white/5">Доставка и оплата</a>
+      <a href="#/reviews" class="py-2.5 px-2 rounded-lg hover:bg-white/5">Отзывы</a>
+      <a href="#/about" class="py-2.5 px-2 rounded-lg hover:bg-white/5">О нас</a>
+      <a href="tel:+375444716607" class="py-2.5 px-2 rounded-lg hover:bg-white/5">+375 (44) 471-66-07</a>
+    </nav>
+  </div>
+</header>
+
+<main id="app" class="pt-16 min-h-screen"></main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="border-t border-line bg-ink">
+  <div class="max-w-7xl mx-auto px-4 py-12 grid gap-10 md:grid-cols-3">
+    <div>
+      <div class="font-display font-semibold mb-3">Контакты</div>
+      <div class="text-sm text-muted space-y-2">
+        <p>г. Минск, Беларусь</p>
+        <p><a class="hover:text-white" href="tel:+375444716607">+375 (44) 471-66-07</a> (А1)</p>
+        <p><a class="hover:text-white" href="tel:+375292718293">+375 (29) 271-82-93</a> (МТС)</p>
+        <p><a class="hover:text-white" href="mailto:info@oboiminsk.by">info@oboiminsk.by</a></p>
+      </div>
+    </div>
+    <div>
+      <div class="font-display font-semibold mb-3">График работы</div>
+      <div class="text-sm text-muted space-y-2">
+        <p>Обработка заказов интернет-магазина:</p>
+        <p>Пн.–суб. 9:00–19:00. Выходной: воскресенье.</p>
+      </div>
+    </div>
+    <div>
+      <div class="font-display font-semibold mb-3">Способы оплаты</div>
+      <div class="text-sm text-muted space-y-2">
+        <p>Наличными при получении</p>
+        <p>Система «Расчёт» (ЕРИП)</p>
+        <p>Visa · MasterCard · Белкарт · bePaid</p>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-line">
+    <div class="max-w-7xl mx-auto px-4 py-6 text-xs text-muted leading-relaxed grid gap-4 md:grid-cols-2">
+      <p>Интернет-магазин зарегистрирован в Торговом реестре Республики Беларусь 18.01.2012 г. Регистрационный номер: 149834. Индивидуальный предприниматель Акулич Сергей Владимирович. Юридический адрес: Беларусь, г. Минск, ул. Олешева 5-2-52. Св-во о регистрации №1836 выдано Минским Горисполкомом.</p>
+      <p class="md:text-right">© 2007–2026 Настенные покрытия от www.oboiminsk.by. Все права защищены.</p>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" class="glass border border-line rounded-xl px-5 py-3 text-sm"></div>
+<div id="modalRoot"></div>
+<script>
+/* ============================================================
+   CONFIG — всё, что меняется руками, в одном месте
+   ============================================================ */
+const CONFIG = {
+  PRICE_PER_M2: 25,            // руб/м² — ЗАГЛУШКА, поменять на реальную ставку
+  MIN_AREA_M2: 1,              // минимальная площадь заказа
+  DELIVERY_BY: 10,             // белпочта по Беларуси, руб
+  TG_USERNAME: 'hipnohop',     // куда уходит заказ (t.me/share). Позже заменим на бота
+  PHONE_A1: '+375 (44) 471-66-07',
+  PHONE_MTS: '+375 (29) 271-82-93',
+  PRODUCTION_DAYS: 'от 3 до 7 рабочих дней',
+};
+
+/* Демо-каталог. Картинки хотлинкнуты со старого сайта — заменить на свои. */
+const IMG = 'https://oboiminsk.by/images/';
+const CATEGORIES = [
+  { id:'children', name:'Для детской', img: IMG+'stories/virtuemart/category/resized/_________________4f7435da766da_x250.jpg' },
+  { id:'maps', name:'Детские карты мира', img: IMG+'Детская_карта_категории.jpg' },
+  { id:'leaves', name:'Листья и перья', img: IMG+'stories/virtuemart/category/resized/Фотообои_листья_и_перья_сайт.jpg' },
+  { id:'bedroom', name:'Для спальни', img: IMG+'stories/virtuemart/category/resized/Фотообои XXL4-006 Federstern в интерьере_x250.jpg' },
+  { id:'living', name:'Для гостиной', img: IMG+'katalog_fotooboev_dlya_zala_gostinoj.jpg' },
+  { id:'kitchen', name:'Для кухни', img: IMG+'stories/virtuemart/category/resized/Фотообои XXL4-027Oak в интерьере_x250.jpg' },
+  { id:'design', name:'Дизайнерские сюжеты', img: IMG+'katalog_fotooboev_s_dizajnerskimi_syuzhetami.jpg' },
+  { id:'3d', name:'3Д фотообои', img: IMG+'category_3D.jpg' },
+  { id:'flowers', name:'Цветы', img: IMG+'stories/virtuemart/category/resized/___________4f743536bd3fe_x250.jpg' },
+  { id:'oldcity', name:'Старый город / Ретро', img: IMG+'stories/virtuemart/category/resized/_________________56347ea13a50e_x250.jpg' },
+  { id:'city', name:'Современный город', img: IMG+'stories/virtuemart/category/resized/_____________4f74355c14547_x250.jpg' },
+  { id:'window', name:'Виды из окна', img: IMG+'stories/virtuemart/category/resized/_________________4f743509cf4b4_x250.jpg' },
+  { id:'sea', name:'Море и пляжи', img: IMG+'stories/virtuemart/category/resized/_________________4f74373f2661d_x250.jpg' },
+  { id:'nature', name:'Природа', img: IMG+'stories/virtuemart/category/resized/_______________4f7436493b1d2_x250.jpg' },
+  { id:'stone', name:'Мрамор / камень', img: IMG+'stories/virtuemart/category/resized/_________________4f7429519138d_x250.jpg' },
+  { id:'abstract', name:'Абстракции', img: IMG+'stories/virtuemart/category/resized/_________________4f743043af58a_x250.jpg' },
+];
+
+const TEXTURES = [
+  {name:'Живопись', cls:'tex-plaster'},
+  {name:'Кора', cls:'tex-bark'},
+  {name:'Холст', cls:'tex-canvas'},
+  {name:'Камень', cls:'tex-stone'},
+  {name:'Мелкий камень', cls:'tex-sand'},
+  {name:'Зима', cls:'tex-winter'},
+  {name:'Крупный песок', cls:'tex-sand'},
+];
+
+const PRODUCTS = [
+  { id:'7875', name:'Вид на Нью-Йорк', cat:'city', base:'На флизелиновой основе с виниловым покрытием', img: IMG+'stories/virtuemart/category/resized/_____________4f74355c14547_x250.jpg', popular:true },
+  { id:'n2016', name:'De-Art Море и пляж N2-016', cat:'sea', base:'На флизелиновой основе с виниловым покрытием', img: IMG+'stories/virtuemart/category/resized/_________________4f74373f2661d_x250.jpg', popular:true },
+  { id:'n4509', name:'De-Art Листья пальмы фреска-15', cat:'leaves', base:'На флизелиновой основе', img: IMG+'stories/virtuemart/category/resized/Фотообои_листья_и_перья_сайт.jpg', popular:true },
+  { id:'n6001', name:'De-Art Карта мира для детской N6-001', cat:'maps', base:'На флизелиновой основе', img: IMG+'Детская_карта_категории.jpg', popular:true },
+  { id:'v4063', name:'De-Art 3D-радужные кубики V4-063', cat:'3d', base:'На флизелиновой основе с виниловым покрытием', img: IMG+'category_3D.jpg', popular:true },
+  { id:'n3005', name:'De-Art Ирисы фреска N3-005', cat:'flowers', base:'На флизелиновой основе', img: IMG+'stories/virtuemart/category/resized/___________4f743536bd3fe_x250.jpg', popular:true },
+  { id:'n4163', name:'De-Art Комнатные растения N4-163', cat:'nature', base:'На флизелиновой основе', img: IMG+'stories/virtuemart/category/resized/_______________4f7436493b1d2_x250.jpg', popular:false },
+  { id:'n4161', name:'De-Art Закат N4-161', cat:'nature', base:'На флизелиновой основе', img: IMG+'stories/virtuemart/category/resized/_________________4f743509cf4b4_x250.jpg', popular:false },
+  { id:'r530', name:'De-Art Детские горы с шарами R-530', cat:'children', base:'На флизелиновой основе', img: IMG+'stories/virtuemart/category/resized/_________________4f7435da766da_x250.jpg', popular:false },
+  { id:'n2008', name:'De-Art Стадион N2-008', cat:'children', base:'На флизелиновой основе', img: IMG+'stories/virtuemart/category/resized/_________________4f7435da766da_x250.jpg', popular:false },
+  { id:'n3501', name:'De-Art Нежный сад N3-501', cat:'leaves', base:'На флизелиновой основе', img: IMG+'katalog_fotooboev_s_dizajnerskimi_syuzhetami.jpg', popular:false },
+  { id:'xxl4006', name:'Federstern XXL4-006', cat:'bedroom', base:'Флизелиновые', img: IMG+'stories/virtuemart/category/resized/Фотообои XXL4-006 Federstern в интерьере_x250.jpg', popular:false },
+];
+
+/* ============================================================
+   УТИЛИТЫ
+   ============================================================ */
+const $ = s => document.querySelector(s);
+const fmt = n => n.toFixed(2).replace('.', ',');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function toast(msg){
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._h);
+  t._h = setTimeout(()=>t.classList.remove('show'), 2600);
+}
+
+function calcPrice(hCm, wCm){
+  const h = parseFloat(hCm), w = parseFloat(wCm);
+  if(!h || !w || h<=0 || w<=0) return null;
+  const area = Math.max((h/100)*(w/100), CONFIG.MIN_AREA_M2);
+  return { area: area, price: area * CONFIG.PRICE_PER_M2 };
+}
+
+/* ============================================================
+   КОРЗИНА (localStorage с fallback в память)
+   ============================================================ */
+const Cart = {
+  _mem: [],
+  load(){
+    try { return JSON.parse(localStorage.getItem('cart')||'[]'); }
+    catch(e){ return this._mem; }
+  },
+  save(items){
+    this._mem = items;
+    try { localStorage.setItem('cart', JSON.stringify(items)); } catch(e){}
+    this.badge();
+  },
+  add(item){
+    const items = this.load();
+    items.push(item);
+    this.save(items);
+    toast('Добавлено в корзину');
+  },
+  remove(i){
+    const items = this.load();
+    items.splice(i,1);
+    this.save(items);
+    render();
+  },
+  clear(){ this.save([]); render(); },
+  total(){ return this.load().reduce((s,i)=>s+i.price*i.qty, 0); },
+  count(){ return this.load().reduce((s,i)=>s+i.qty, 0); },
+  qty(i, d){
+    const items = this.load();
+    items[i].qty = Math.max(1, items[i].qty + d);
+    this.save(items);
+    render();
+  },
+  badge(){
+    const c = this.count();
+    const el = $('#cartCount');
+    el.textContent = c;
+    el.classList.toggle('hidden', c===0);
+    el.classList.toggle('flex', c>0);
+  }
+};
+
+/* ============================================================
+   ШАБЛОНЫ СТРАНИЦ
+   ============================================================ */
+const heroWalls = [
+  CATEGORIES.find(c=>c.id==='city').img,
+  CATEGORIES.find(c=>c.id==='sea').img,
+  CATEGORIES.find(c=>c.id==='leaves').img,
+  CATEGORIES.find(c=>c.id==='flowers').img,
+];
+
+function pageHome(){
+  return `
+  <!-- HERO -->
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0">
+      ${heroWalls.map((u,i)=>`<div class="wall-slide ${i===0?'active':''}" style="background-image:url('${u}')"></div>`).join('')}
+      <div class="absolute inset-0 bg-gradient-to-b from-ink/85 via-ink/60 to-ink"></div>
+    </div>
+    <div class="relative max-w-7xl mx-auto px-4 pt-20 pb-24 md:pt-32 md:pb-36">
+      <p class="text-brand font-semibold text-sm tracking-widest uppercase mb-4">Фотообои · Минск · с 2007 года</p>
+      <h1 class="font-display font-bold text-3xl md:text-5xl leading-tight max-w-3xl">Стена, которая<br>меняет всю комнату</h1>
+      <p class="mt-5 max-w-xl text-[#C9CAD0] text-base md:text-lg">Печатаем фотообои по вашим размерам. Посчитайте стоимость за 10 секунд или примерьте свою картинку в интерьере — прямо на сайте.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#/catalog" class="btn btn-brand">Смотреть каталог</a>
+        <a href="#/preview" class="btn btn-ghost">Примерить свою картинку</a>
+      </div>
+      <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl text-sm">
+        <div class="glass border border-line rounded-xl p-4"><div class="font-display font-semibold">Бесплатно</div><div class="text-muted mt-1">доставка по Минску</div></div>
+        <div class="glass border border-line rounded-xl p-4"><div class="font-display font-semibold">10 руб</div><div class="text-muted mt-1">доставка по Беларуси</div></div>
+        <div class="glass border border-line rounded-xl p-4"><div class="font-display font-semibold">3–7 дней</div><div class="text-muted mt-1">изготовление</div></div>
+        <div class="glass border border-line rounded-xl p-4"><div class="font-display font-semibold">18+ лет</div><div class="text-muted mt-1">опыта на рынке</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- КАТЕГОРИИ -->
+  <section class="showroom py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex items-end justify-between mb-8">
+        <h2 class="font-display font-semibold text-2xl md:text-3xl">Категории</h2>
+        <a href="#/catalog" class="text-brand font-medium text-sm hover:underline">Весь каталог →</a>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+        ${CATEGORIES.map(c=>`
+          <a href="#/catalog/${c.id}" class="p-card group bg-card rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow">
+            <div class="aspect-[4/3] overflow-hidden bg-[#E7E3DB]">
+              <img src="${c.img}" alt="${esc(c.name)}" loading="lazy" class="w-full h-full object-cover" onerror="this.style.display='none'">
+            </div>
+            <div class="p-3.5 font-medium text-sm group-hover:text-brand transition-colors">${esc(c.name)}</div>
+          </a>`).join('')}
+      </div>
+    </div>
+  </section>
+
+  <!-- ПОПУЛЯРНОЕ -->
+  <section class="showroom pb-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="font-display font-semibold text-2xl md:text-3xl mb-8">Популярные фотообои</h2>
+      <div class="grid grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+        ${PRODUCTS.filter(p=>p.popular).map(cardProduct).join('')}
+      </div>
+    </div>
+  </section>
+
+  <!-- ПРИМЕРКА CTA -->
+  <section class="py-16 bg-ink">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="rounded-3xl overflow-hidden relative border border-line" style="background:linear-gradient(120deg,#1B1D22,#141519)">
+        <div class="grid md:grid-cols-2 gap-8 p-8 md:p-12 items-center">
+          <div>
+            <p class="text-brand font-semibold text-sm tracking-widest uppercase mb-3">Только у нас</p>
+            <h2 class="font-display font-semibold text-2xl md:text-3xl mb-4">Своя картинка на стене — до заказа</h2>
+            <p class="text-[#C9CAD0] mb-6">Не нужно гадать. Загрузите любое фото или рисунок, выберите комнату и посмотрите, как обои будут смотреться именно у вас. Печатаем по любому изображению.</p>
+            <a href="#/preview" class="btn btn-brand">Попробовать примерку</a>
+          </div>
+          <div class="grid grid-cols-3 gap-3">
+            ${[CATEGORIES.find(c=>c.id==='sea'),CATEGORIES.find(c=>c.id==='city'),CATEGORIES.find(c=>c.id==='flowers'),CATEGORIES.find(c=>c.id==='nature'),CATEGORIES.find(c=>c.id==='3d'),CATEGORIES.find(c=>c.id==='leaves')].map(c=>`
+              <div class="aspect-square rounded-xl overflow-hidden bg-coal"><img src="${c.img}" alt="" loading="lazy" class="w-full h-full object-cover" onerror="this.style.display='none'"></div>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПРЕИМУЩЕСТВА -->
+  <section class="showroom py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="font-display font-semibold text-2xl md:text-3xl mb-10">Почему нас выбирают</h2>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+        ${[
+          ['🚚','Бесплатная доставка по Минску','В пределах МКАД курьером — 0 руб.'],
+          ['📐','Печать по вашим размерам','Ровно под вашу стену, без лишних стыков.'],
+          ['🖼','Любое изображение','Из каталога, фотобанка или ваша картинка.'],
+          ['🎨','7 текстур на выбор','От холста и живописи до крупного песка.'],
+          ['📦','Надёжная упаковка','Жёсткие картонные тубы — без заломов.'],
+          ['🏆','18+ лет на рынке','Работаем с фотообоями с 2007 года.'],
+        ].map(a=>`
+        <div class="bg-card rounded-2xl p-5 md:p-6 shadow-sm">
+          <div class="text-3xl mb-3">${a[0]}</div>
+          <div class="font-semibold mb-1">${a[1]}</div>
+          <div class="text-sm text-[#8A8D96]">${a[2]}</div>
+        </div>`).join('')}
+      </div>
+    </div>
+  </section>
+
+  <!-- КАК ЭТО РАБОТАЕТ -->
+  <section class="py-16 bg-ink">
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="font-display font-semibold text-2xl md:text-3xl mb-10">Как заказать</h2>
+      <div class="grid md:grid-cols-4 gap-4">
+        ${[
+          ['Выберите дизайн','Каталог или ваша собственная картинка — печатаем любое изображение.'],
+          ['Укажите размер стены','Калькулятор сразу покажет точную стоимость.'],
+          ['Выберите текстуру','7 фактур: от холста до крупного песка.'],
+          ['Получите заказ','Курьером по Минску бесплатно или белпочтой по Беларуси.'],
+        ].map((s,i)=>`
+        <div class="border border-line rounded-2xl p-6 bg-coal">
+          <div class="w-10 h-10 rounded-full bg-brand/15 text-brand font-display font-semibold flex items-center justify-center mb-4">${i+1}</div>
+          <div class="font-semibold mb-2">${s[0]}</div>
+          <div class="text-sm text-muted leading-relaxed">${s[1]}</div>
+        </div>`).join('')}
+      </div>
+    </div>
+  </section>`;
+}
+
+function cardProduct(p){
+  return `
+  <a href="#/p/${p.id}" class="p-card group bg-card rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow">
+    <div class="aspect-[4/3] overflow-hidden bg-[#E7E3DB]">
+      <img src="${p.img}" alt="${esc(p.name)}" loading="lazy" class="w-full h-full object-cover" onerror="this.style.display='none'">
+    </div>
+    <div class="p-4">
+      <div class="font-medium text-sm md:text-base leading-snug group-hover:text-brand transition-colors">Фотообои ${esc(p.name)}</div>
+      <div class="text-xs text-[#8A8D96] mt-1">${esc(p.base)}</div>
+      <div class="mt-3 text-brand font-display font-semibold text-sm">от ${fmt(CONFIG.PRICE_PER_M2)} руб/м²</div>
+    </div>
+  </a>`;
+}
+
+let catalogState = { q:'', sort:'default' };
+function pageCatalog(catId){
+  const cat = CATEGORIES.find(c=>c.id===catId);
+  return `
+  <section class="showroom min-h-screen py-12">
+    <div class="max-w-7xl mx-auto px-4">
+      <nav class="text-sm text-[#8A8D96] mb-6"><a href="#/" class="hover:text-brand">Главная</a> / <a href="#/catalog" class="hover:text-brand">Каталог</a>${cat?` / ${esc(cat.name)}`:''}</nav>
+      <h1 class="font-display font-semibold text-2xl md:text-3xl mb-6">${cat?esc(cat.name):'Каталог фотообоев'}</h1>
+
+      <div class="flex flex-col sm:flex-row gap-3 mb-6">
+        <div class="relative flex-1">
+          <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#8A8D96]" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="catSearch" class="field !pl-10" placeholder="Поиск по названию или артикулу…" value="${esc(catalogState.q)}" oninput="onCatSearch(this.value)">
+        </div>
+        <select id="catSort" class="field sm:w-56" onchange="catalogState.sort=this.value;renderCatalogGrid('${catId||''}')">
+          <option value="default">Сначала популярные</option>
+          <option value="name">По названию А–Я</option>
+        </select>
+      </div>
+
+      <div class="flex gap-2 flex-wrap mb-8 overflow-x-auto pb-1">
+        <a href="#/catalog" class="whitespace-nowrap px-3.5 py-1.5 rounded-full text-sm border ${!cat?'bg-brand text-white border-brand':'border-[#D6D2C9] hover:border-brand hover:text-brand'} transition-colors">Все категории</a>
+        ${CATEGORIES.map(c=>`<a href="#/catalog/${c.id}" class="whitespace-nowrap px-3.5 py-1.5 rounded-full text-sm border ${cat&&cat.id===c.id?'bg-brand text-white border-brand':'border-[#D6D2C9] hover:border-brand hover:text-brand'} transition-colors">${esc(c.name)}</a>`).join('')}
+      </div>
+
+      <div id="catGrid"></div>
+    </div>
+  </section>`;
+}
+function catalogItems(catId){
+  let items = catId ? PRODUCTS.filter(p=>p.cat===catId) : PRODUCTS.slice();
+  const q = catalogState.q.trim().toLowerCase();
+  if(q) items = items.filter(p=> (p.name+' '+p.id).toLowerCase().includes(q));
+  if(catalogState.sort==='name') items.sort((a,b)=>a.name.localeCompare(b.name,'ru'));
+  else items.sort((a,b)=> (b.popular?1:0)-(a.popular?1:0));
+  return items;
+}
+function renderCatalogGrid(catId){
+  const grid = $('#catGrid'); if(!grid) return;
+  const items = catalogItems(catId||undefined);
+  grid.innerHTML = items.length
+    ? `<div class="text-sm text-[#8A8D96] mb-4">Найдено: ${items.length}</div>
+       <div class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6">${items.map(cardProduct).join('')}</div>`
+    : `<div class="text-center py-20 text-[#8A8D96]">Ничего не найдено${catalogState.q?` по запросу «${esc(catalogState.q)}»`:''}.<br><a href="#/catalog" onclick="catalogState.q=''" class="text-brand font-medium hover:underline mt-2 inline-block">Сбросить и смотреть все</a></div>`;
+}
+let _catTimer;
+function onCatSearch(v){
+  catalogState.q = v;
+  clearTimeout(_catTimer);
+  const catId = (location.hash.slice(2).split('/')[1])||'';
+  _catTimer = setTimeout(()=>renderCatalogGrid(catId), 150);
+}
+
+function pageProduct(id){
+  const p = PRODUCTS.find(x=>x.id===id);
+  if(!p) return `<section class="showroom min-h-screen py-24 text-center"><div class="text-[#8A8D96]">Товар не найден</div><a href="#/catalog" class="btn btn-brand mt-6">В каталог</a></section>`;
+  return `
+  <section class="showroom min-h-screen py-12">
+    <div class="max-w-5xl mx-auto px-4">
+      <nav class="text-sm text-[#8A8D96] mb-6"><a href="#/" class="hover:text-brand">Главная</a> / <a href="#/catalog" class="hover:text-brand">Каталог</a> / ${esc(p.name)}</nav>
+      <h1 class="font-display font-semibold text-2xl md:text-3xl mb-8">Фотообои «${esc(p.name)}»</h1>
+
+      <div class="bg-card rounded-2xl overflow-hidden shadow-sm mb-6">
+        <div class="aspect-[16/9] bg-[#E7E3DB]">
+          <img src="${p.img}" alt="${esc(p.name)}" class="w-full h-full object-cover" onerror="this.style.display='none'">
+        </div>
+        <div class="p-5 flex flex-wrap gap-x-8 gap-y-2 text-sm">
+          <div><span class="text-[#8A8D96]">Артикул:</span> <b>${esc(p.id)}</b></div>
+          <div>${esc(p.base)}</div>
+          <div><span class="text-[#8A8D96]">Изготовление:</span> ${CONFIG.PRODUCTION_DAYS}</div>
+        </div>
+      </div>
+
+      <!-- Калькулятор -->
+      <div class="bg-card rounded-2xl shadow-sm p-6 md:p-8 mb-6">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="w-8 h-8 rounded-full border-2 border-[#17191E] flex items-center justify-center font-display text-sm font-semibold">1</span>
+          <h2 class="font-display font-semibold text-xl">Укажите размер стены</h2>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4 max-w-md">
+          <label class="block"><span class="text-sm text-[#8A8D96] mb-1.5 block">Высота стены (см)</span>
+            <input id="calcH" type="number" inputmode="numeric" min="30" max="600" placeholder="240" class="field"></label>
+          <label class="block"><span class="text-sm text-[#8A8D96] mb-1.5 block">Ширина стены (см)</span>
+            <input id="calcW" type="number" inputmode="numeric" min="30" max="2000" placeholder="380" class="field"></label>
+        </div>
+        <div id="calcOut" class="mt-6 hidden">
+          <div class="text-sm text-[#8A8D96]">Площадь: <span id="calcArea"></span> м² · ${fmt(CONFIG.PRICE_PER_M2)} руб/м²</div>
+          <div class="font-display font-bold text-3xl md:text-4xl text-brand mt-1"><span id="calcPrice"></span> руб</div>
+        </div>
+        <div id="calcHint" class="mt-6 text-sm text-[#8A8D96]">Введите высоту и ширину — цена посчитается автоматически.</div>
+      </div>
+
+      <!-- Текстуры -->
+      <div class="bg-card rounded-2xl shadow-sm p-6 md:p-8 mb-6">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="w-8 h-8 rounded-full border-2 border-[#17191E] flex items-center justify-center font-display text-sm font-semibold">2</span>
+          <h2 class="font-display font-semibold text-xl">Выберите текстуру</h2>
+        </div>
+        <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-7 gap-3" id="texGrid">
+          ${TEXTURES.map((t,i)=>`
+            <button class="tex-chip ${i===0?'selected':''} rounded-xl overflow-hidden text-left" data-tex="${esc(t.name)}" onclick="selectTex(this)">
+              <div class="aspect-square tex-swatch ${t.cls}"></div>
+              <div class="text-xs font-medium py-2 text-center">${esc(t.name)}</div>
+            </button>`).join('')}
+        </div>
+        <div class="mt-5 text-sm">
+          <button onclick="openInstruction()" class="text-brand font-medium hover:underline">Инструкция по поклейке</button>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <button onclick="addToCart('${p.id}')" class="btn btn-ghost-dark flex-1">В корзину</button>
+        <button onclick="orderNow('${p.id}')" class="btn btn-brand flex-1">Заказать сейчас</button>
+      </div>
+    </div>
+  </section>`;
+}
+
+function pageCart(){
+  const items = Cart.load();
+  if(!items.length) return `
+  <section class="showroom min-h-screen py-24 text-center px-4">
+    <div class="font-display font-semibold text-2xl mb-3">Корзина пуста</div>
+    <p class="text-[#8A8D96] mb-8">Ещё нет товаров? Загляните в каталог — там красиво.</p>
+    <a href="#/catalog" class="btn btn-brand">Смотреть товары</a>
+  </section>`;
+  return `
+  <section class="showroom min-h-screen py-12">
+    <div class="max-w-4xl mx-auto px-4">
+      <div class="flex items-center justify-between mb-8">
+        <h1 class="font-display font-semibold text-2xl md:text-3xl">Корзина (${items.length})</h1>
+        <button onclick="Cart.clear()" class="text-sm text-[#8A8D96] hover:text-brand">Очистить</button>
+      </div>
+      <div class="space-y-4 mb-8">
+        ${items.map((it,i)=>`
+        <div class="bg-card rounded-xl shadow-sm p-4 flex gap-4 items-center">
+          <div class="w-20 h-20 rounded-lg overflow-hidden bg-[#E7E3DB] shrink-0">
+            <img src="${it.img}" alt="" class="w-full h-full object-cover" onerror="this.style.display='none'">
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="font-medium leading-snug">${esc(it.name)}</div>
+            <div class="text-xs text-[#8A8D96] mt-1">${it.h}×${it.w} см · ${esc(it.tex)} · арт. ${esc(it.id)}</div>
+            <div class="text-brand font-display font-semibold mt-1.5">${fmt(it.price)} руб</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="Cart.qty(${i},-1)" class="w-8 h-8 rounded-full border border-[#D6D2C9] hover:border-brand">−</button>
+            <span class="w-6 text-center font-medium">${it.qty}</span>
+            <button onclick="Cart.qty(${i},1)" class="w-8 h-8 rounded-full border border-[#D6D2C9] hover:border-brand">+</button>
+          </div>
+          <button onclick="Cart.remove(${i})" class="text-[#8A8D96] hover:text-brand p-1" aria-label="Удалить">✕</button>
+        </div>`).join('')}
+      </div>
+      <div class="bg-card rounded-xl shadow-sm p-5 flex flex-col sm:flex-row items-center gap-4 justify-between">
+        <div class="font-display font-bold text-2xl text-brand">${fmt(Cart.total())} руб</div>
+        <a href="#/checkout" class="btn btn-brand w-full sm:w-auto">Оформить заказ</a>
+      </div>
+    </div>
+  </section>`;
+}
+
+function pageCheckout(){
+  if(!Cart.load().length) { location.hash = '#/cart'; return ''; }
+  return `
+  <section class="showroom min-h-screen py-12">
+    <div class="max-w-2xl mx-auto px-4">
+      <h1 class="font-display font-semibold text-2xl md:text-3xl mb-8">Оформление заказа</h1>
+      <div class="bg-card rounded-2xl shadow-sm p-6 md:p-8 space-y-5">
+        <label class="block"><span class="text-sm text-[#8A8D96] mb-1.5 block">Ф.И.О. *</span><input id="fName" class="field" placeholder="Иванов Иван"></label>
+        <label class="block"><span class="text-sm text-[#8A8D96] mb-1.5 block">Телефон *</span><input id="fPhone" class="field" inputmode="tel" placeholder="+375 (__) ___-__-__"></label>
+        <label class="block"><span class="text-sm text-[#8A8D96] mb-1.5 block">Email</span><input id="fEmail" class="field" inputmode="email" placeholder="you@mail.by"></label>
+        <div>
+          <div class="font-semibold mb-3">Доставка</div>
+          <label class="flex items-start gap-3 p-3.5 rounded-xl border border-[#DAD6CE] cursor-pointer hover:border-brand transition-colors mb-2">
+            <input type="radio" name="fDel" value="Курьером по г. Минску (бесплатно)" checked class="mt-1 accent-[#D22B2B]">
+            <span><b>Курьером по Минску</b><br><span class="text-sm text-[#8A8D96]">В пределах МКАД — бесплатно</span></span></label>
+          <label class="flex items-start gap-3 p-3.5 rounded-xl border border-[#DAD6CE] cursor-pointer hover:border-brand transition-colors">
+            <input type="radio" name="fDel" value="Белпочта по Беларуси (10 руб)" class="mt-1 accent-[#D22B2B]">
+            <span><b>Белпочта по Беларуси</b><br><span class="text-sm text-[#8A8D96]">До двери, 10 руб, на следующий рабочий день</span></span></label>
+        </div>
+        <label id="addrWrap" class="block hidden"><span class="text-sm text-[#8A8D96] mb-1.5 block">Город, адрес доставки *</span><input id="fAddr" class="field" placeholder="г. Брест, ул. ..."></label>
+        <div>
+          <div class="font-semibold mb-3">Оплата</div>
+          <label class="flex items-start gap-3 p-3.5 rounded-xl border border-[#DAD6CE] cursor-pointer hover:border-brand transition-colors mb-2">
+            <input type="radio" name="fPay" value="Наличными при получении" checked class="mt-1 accent-[#D22B2B]">
+            <span><b>Наличными при получении</b></span></label>
+          <label class="flex items-start gap-3 p-3.5 rounded-xl border border-[#DAD6CE] cursor-pointer hover:border-brand transition-colors">
+            <input type="radio" name="fPay" value="Система «Расчёт» (ЕРИП)" class="mt-1 accent-[#D22B2B]">
+            <span><b>Система «Расчёт» (ЕРИП)</b><br><span class="text-sm text-[#8A8D96]">Номер счёта пришлём на email или СМС. Оплата перед отправкой.</span></span></label>
+        </div>
+        <label class="block"><span class="text-sm text-[#8A8D96] mb-1.5 block">Комментарий к заказу</span><textarea id="fNote" class="field" rows="3" placeholder="Примечания и специальные запросы"></textarea></label>
+        <button onclick="submitOrder()" class="btn btn-brand w-full">Отправить заказ в Telegram</button>
+        <p class="text-xs text-[#8A8D96] text-center">Откроется Telegram с готовым текстом заказа — просто нажмите «Отправить». Мы перезвоним для подтверждения.</p>
+      </div>
+    </div>
+  </section>`;
+}
+
+function pagePreview(){
+  return `
+  <section class="showroom min-h-screen py-12">
+    <div class="max-w-5xl mx-auto px-4">
+      <h1 class="font-display font-semibold text-2xl md:text-3xl mb-3">Примерка в интерьере</h1>
+      <p class="text-[#8A8D96] mb-8 max-w-2xl">Загрузите любую картинку — фото, рисунок, изображение из фотобанка — и посмотрите, как она будет выглядеть на стене. Мы напечатаем фотообои по любому вашему изображению.</p>
+      <div class="grid lg:grid-cols-[280px_1fr] gap-6">
+        <div class="space-y-4">
+          <label class="block bg-card rounded-2xl shadow-sm p-5 cursor-pointer hover:shadow-md transition-shadow border-2 border-dashed border-[#D6D2C9] hover:border-brand text-center">
+            <input id="upl" type="file" accept="image/*" class="hidden" onchange="loadPreviewImage(this)">
+            <div class="text-3xl mb-2">🖼</div>
+            <div class="font-semibold text-sm">Загрузить картинку</div>
+            <div class="text-xs text-[#8A8D96] mt-1">JPG, PNG — до 15 МБ</div>
+          </label>
+          <div class="bg-card rounded-2xl shadow-sm p-5">
+            <div class="font-semibold text-sm mb-3">Комната</div>
+            <div class="space-y-2" id="roomPick">
+              <button onclick="setRoom('living',this)" class="room-btn w-full text-left px-3.5 py-2.5 rounded-xl border border-brand bg-brand/5 text-sm font-medium">Гостиная</button>
+              <button onclick="setRoom('bedroom',this)" class="room-btn w-full text-left px-3.5 py-2.5 rounded-xl border border-[#D6D2C9] text-sm font-medium hover:border-brand">Спальня</button>
+              <button onclick="setRoom('kids',this)" class="room-btn w-full text-left px-3.5 py-2.5 rounded-xl border border-[#D6D2C9] text-sm font-medium hover:border-brand">Детская</button>
+            </div>
+          </div>
+          <a href="#/catalog" class="btn btn-ghost-dark w-full">Или выбрать из каталога</a>
+        </div>
+        <div>
+          <div class="room shadow-lg" id="roomScene">
+            <div class="wall" id="roomWall"><div class="placeholder-hint" id="wallHint">Здесь появится ваша картинка</div></div>
+            <div class="baseboard"></div>
+            <div class="floor"></div>
+            <div class="shadow-band"></div>
+            <svg class="furniture" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax meet" id="roomFurniture"></svg>
+          </div>
+          <p id="previewHint" class="text-sm text-[#8A8D96] mt-4 text-center">Загрузите картинку слева — она появится на стене.</p>
+
+          <div id="previewCta" class="hidden mt-5">
+            <div class="bg-card rounded-2xl shadow-sm p-5">
+              <div class="font-semibold mb-3">Посчитать стоимость печати</div>
+              <div class="grid grid-cols-2 gap-3 max-w-sm">
+                <label class="block"><span class="text-xs text-[#8A8D96] mb-1 block">Высота стены (см)</span><input id="pvH" type="number" placeholder="240" class="field" oninput="pvCalc()"></label>
+                <label class="block"><span class="text-xs text-[#8A8D96] mb-1 block">Ширина стены (см)</span><input id="pvW" type="number" placeholder="380" class="field" oninput="pvCalc()"></label>
+              </div>
+              <div id="pvOut" class="hidden mt-3 font-display font-bold text-2xl text-brand"></div>
+              <div class="mt-4 flex flex-col sm:flex-row gap-2">
+                <button onclick="orderCustom()" class="btn btn-brand flex-1">Заказать печать этой картинки</button>
+              </div>
+              <p class="text-xs text-[#8A8D96] mt-2">Откроется Telegram — приложите картинку в сообщении, мы подтвердим цвет и стоимость.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+const FURNITURE = {
+  living: `<g fill="#2A2C33"><rect x="380" y="640" width="840" height="200" rx="28"/><rect x="340" y="600" width="120" height="240" rx="24"/><rect x="1140" y="600" width="120" height="240" rx="24"/><rect x="430" y="560" width="340" height="120" rx="22" fill="#3A3D46"/><rect x="820" y="560" width="340" height="120" rx="22" fill="#3A3D46"/><rect x="400" y="836" width="60" height="60"/><rect x="1140" y="836" width="60" height="60"/><ellipse cx="800" cy="950" rx="560" ry="34" fill="#00000022"/><rect x="60" y="480" width="80" height="420" rx="14" fill="#22343A"/><ellipse cx="100" cy="440" rx="110" ry="90" fill="#2E4A38"/></g>`,
+  bedroom: `<g fill="#2A2C33"><rect x="330" y="560" width="940" height="300" rx="30"/><rect x="300" y="440" width="1000" height="150" rx="26" fill="#3A3D46"/><rect x="430" y="470" width="300" height="90" rx="20" fill="#4A4E58"/><rect x="870" y="470" width="300" height="90" rx="20" fill="#4A4E58"/><ellipse cx="800" cy="950" rx="580" ry="34" fill="#00000022"/><rect x="120" y="620" width="150" height="240" rx="14" fill="#242730"/><rect x="1330" y="620" width="150" height="240" rx="14" fill="#242730"/></g>`,
+  kids: `<g fill="#2A2C33"><rect x="270" y="620" width="700" height="240" rx="26"/><rect x="240" y="520" width="760" height="120" rx="22" fill="#3A3D46"/><rect x="1100" y="500" width="330" height="360" rx="16" fill="#242730"/><rect x="1130" y="540" width="270" height="70" rx="10" fill="#3A3D46"/><rect x="1130" y="640" width="270" height="70" rx="10" fill="#3A3D46"/><rect x="1130" y="740" width="270" height="70" rx="10" fill="#3A3D46"/><ellipse cx="800" cy="950" rx="580" ry="34" fill="#00000022"/><circle cx="180" cy="820" r="70" fill="#B0483C"/></g>`
+};
+let previewState = { img:null, room:'living' };
+
+function loadPreviewImage(input){
+  const f = input.files && input.files[0];
+  if(!f) return;
+  const r = new FileReader();
+  r.onload = e => {
+    previewState.img = e.target.result;
+    applyPreview();
+    $('#previewHint').textContent = 'Так картинка будет смотреться на стене. Можно переключить комнату.';
+    $('#previewCta').classList.remove('hidden');
+  };
+  r.readAsDataURL(f);
+}
+function setRoom(room, btn){
+  previewState.room = room;
+  document.querySelectorAll('.room-btn').forEach(b=>{
+    b.classList.remove('border-brand','bg-brand/5');
+    b.classList.add('border-[#D6D2C9]');
+  });
+  btn.classList.add('border-brand','bg-brand/5');
+  btn.classList.remove('border-[#D6D2C9]');
+  applyPreview();
+}
+function applyPreview(){
+  const wall = $('#roomWall'), furn = $('#roomFurniture');
+  if(!wall) return;
+  furn.innerHTML = FURNITURE[previewState.room];
+  wall.style.backgroundImage = previewState.img ? `url('${previewState.img}')` : '';
+  const hint = $('#wallHint');
+  if(hint) hint.style.display = previewState.img ? 'none' : 'flex';
+}
+function pvCalc(){
+  const r = calcPrice($('#pvH').value, $('#pvW').value);
+  const out = $('#pvOut');
+  if(!out) return;
+  out.classList.toggle('hidden', !r);
+  if(r) out.textContent = `${fmt(r.price)} руб · ${r.area.toFixed(2).replace('.',',')} м²`;
+}
+function orderCustom(){
+  const text = `Здравствуйте! Хочу заказать печать фотообоев по своей картинке (загружал(а) в примерку на сайте). Подскажите, как отправить вам изображение и рассчитать стоимость?`;
+  window.open(`https://t.me/share/url?url=${encodeURIComponent('https://oboiminsk.by')}&text=${encodeURIComponent(text)}`, '_blank');
+}
+
+function pageAbout(){
+  return `
+  <section class="showroom min-h-screen py-12">
+    <div class="max-w-3xl mx-auto px-4">
+      <h1 class="font-display font-semibold text-2xl md:text-3xl mb-6">О нас</h1>
+      <div class="bg-card rounded-2xl shadow-sm p-6 md:p-8 space-y-6 leading-relaxed">
+        <p>Добро пожаловать в OboiMinsk.by — ваш универсальный магазин фотообоев и фотопанно в Республике Беларусь. С 2007 года мы обеспечиваем рынок качественной продукцией.</p>
+        <div>
+          <h2 class="font-display font-semibold text-lg mb-2">Ассортимент продукции</h2>
+          <p class="text-[#4A4D55]">Наш интернет-магазин предлагает широкий ассортимент фотообоев различного дизайна и тематики. В каталоге вы найдёте варианты с изображением городов, пейзажей, пляжей, животных, героев мультфильмов и многое другое. Также мы можем изготовить фотообои по изображениям фотобанков или по вашей собственной картинке.</p>
+        </div>
+        <div>
+          <h2 class="font-display font-semibold text-lg mb-2">Преимущества</h2>
+          <p class="text-[#4A4D55]">Наши специалисты хорошо разбираются в региональном спросе и предпочтениях белорусских покупателей, всегда в курсе последних тенденций в дизайне фотообоев. У нас вы можете заказать фотообои в любое время, с доставкой как в пределах МКАД в Минске, так и по всей Беларуси. Доставка по Минску осуществляется бесплатно, а вся продукция тщательно упаковывается в жёсткие картонные тубы во избежание повреждений при транспортировке.</p>
+        </div>
+        <p class="font-semibold">Мы ценим и уважаем каждого клиента.</p>
+      </div>
+    </div>
+  </section>`;
+}
+
+function pageDelivery(){
+  return `
+  <section class="showroom min-h-screen py-12">
+    <div class="max-w-3xl mx-auto px-4">
+      <h1 class="font-display font-semibold text-2xl md:text-3xl mb-6">Доставка и оплата</h1>
+      <div class="space-y-6">
+        <div class="bg-card rounded-2xl shadow-sm p-6 md:p-8">
+          <h2 class="font-display font-semibold text-lg text-brand mb-3">По г. Минску</h2>
+          <p class="mb-2"><b>Доставка:</b> курьером в пределах МКАД — <b class="text-brand">бесплатно</b>.</p>
+          <p><b>Оплата:</b> наличными на месте при получении товара или через систему «Расчёт» (ЕРИП) в белорусских рублях.</p>
+        </div>
+        <div class="bg-card rounded-2xl shadow-sm p-6 md:p-8">
+          <h2 class="font-display font-semibold text-lg text-brand mb-3">По Беларуси</h2>
+          <p class="mb-2"><b>Доставка:</b> белпочтой до двери. Стоимость — ${fmt(CONFIG.DELIVERY_BY)} руб.</p>
+          <p class="mb-2"><b>Оплата:</b> наличными на месте при получении товара. Комиссия за денежный перевод не оплачивается.</p>
+          <p class="text-[#4A4D55]">Доставка происходит на следующий рабочий день с момента отправления. Время доставки согласовывает почтовый курьер заранее.</p>
+        </div>
+        <div class="bg-card rounded-2xl shadow-sm p-6 md:p-8">
+          <h2 class="font-display font-semibold text-lg mb-3">Упаковка</h2>
+          <p class="text-[#4A4D55]">Все фотообои упакованы в жёсткие картонные тубы для предотвращения повреждений при транспортировке. Рекомендуем перед оплатой осмотреть тубус на наличие механических повреждений.</p>
+        </div>
+        <div class="bg-card rounded-2xl shadow-sm p-6 md:p-8">
+          <h2 class="font-display font-semibold text-lg mb-3">Оплата через систему «Расчёт» (ЕРИП)</h2>
+          <p class="mb-3 text-[#4A4D55]">Оплатить товар через систему «Расчёт» можно после согласования размера и стоимости заказа. Наш менеджер перезвонит для уточнения деталей и сообщит реквизиты.</p>
+          <p class="font-semibold mb-2">Для проведения платежа:</p>
+          <ol class="list-decimal ml-5 space-y-1 text-[#4A4D55]">
+            <li>Выбрать пункт «Система "Расчёт" (ЕРИП)»</li>
+            <li>Интернет-магазины/сервисы → O → Oboiminsk.by</li>
+            <li>Для оплаты «Товара» ввести номер заказа</li>
+            <li>Проверить сумму платежа и описание услуги</li>
+            <li>Совершить платёж</li>
+          </ol>
+          <p class="mt-3 text-sm text-[#8A8D96]">Если вы платите в кассе банка, сообщите кассиру о необходимости проведения платежа через систему «Расчёт» (ЕРИП).</p>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function pageReviews(){
+  return `
+  <section class="showroom min-h-screen py-12">
+    <div class="max-w-3xl mx-auto px-4 text-center">
+      <h1 class="font-display font-semibold text-2xl md:text-3xl mb-6">Отзывы</h1>
+      <div class="bg-card rounded-2xl shadow-sm p-10">
+        <p class="text-[#8A8D96] mb-6">Сюда подтянем реальные отзывы покупателей — фото работ и оценки. Пока раздел наполняется, работы можно посмотреть в наших соцсетях.</p>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener" class="btn btn-ghost-dark">Фото наших работ</a>
+      </div>
+    </div>
+  </section>`;
+}
+
+/* ============================================================
+   ДЕЙСТВИЯ: калькулятор, корзина, заказ
+   ============================================================ */
+let currentTex = TEXTURES[0].name;
+function selectTex(btn){
+  document.querySelectorAll('.tex-chip').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  currentTex = btn.dataset.tex;
+}
+
+function bindCalc(){
+  const h = $('#calcH'), w = $('#calcW');
+  if(!h) return;
+  const upd = () => {
+    const r = calcPrice(h.value, w.value);
+    $('#calcOut').classList.toggle('hidden', !r);
+    $('#calcHint').classList.toggle('hidden', !!r);
+    if(r){ $('#calcArea').textContent = r.area.toFixed(2).replace('.',','); $('#calcPrice').textContent = fmt(r.price); }
+  };
+  h.addEventListener('input', upd);
+  w.addEventListener('input', upd);
+}
+
+function getCalcItem(pid){
+  const p = PRODUCTS.find(x=>x.id===pid);
+  const h = $('#calcH').value, w = $('#calcW').value;
+  const r = calcPrice(h, w);
+  if(!r){ toast('Сначала укажите размер стены'); $('#calcH').focus(); return null; }
+  return { id:p.id, name:'Фотообои '+p.name, img:p.img, h:h, w:w, tex:currentTex, price:+r.price.toFixed(2), qty:1 };
+}
+function addToCart(pid){
+  const item = getCalcItem(pid);
+  if(item) Cart.add(item);
+}
+function orderNow(pid){
+  const item = getCalcItem(pid);
+  if(item){ Cart.add(item); location.hash = '#/checkout'; }
+}
+
+function submitOrder(){
+  const name = $('#fName').value.trim(), phone = $('#fPhone').value.trim();
+  if(!name || !phone){ toast('Заполните имя и телефон'); return; }
+  const del = document.querySelector('input[name=fDel]:checked').value;
+  const pay = document.querySelector('input[name=fPay]:checked').value;
+  const addr = $('#fAddr') ? $('#fAddr').value.trim() : '';
+  const note = $('#fNote').value.trim();
+  const email = $('#fEmail').value.trim();
+  const items = Cart.load();
+  const lines = [
+    '🧾 ЗАКАЗ с сайта OboiMinsk.by','',
+    ...items.map((it,i)=>`${i+1}. ${it.name} (арт. ${it.id})\n   ${it.h}×${it.w} см · ${it.tex} · ${it.qty} шт · ${fmt(it.price*it.qty)} руб`),
+    '',`ИТОГО: ${fmt(Cart.total())} руб`,'',
+    `👤 ${name}`,`📞 ${phone}`,
+    email?`✉️ ${email}`:'',
+    `🚚 ${del}`, addr?`📍 ${addr}`:'',
+    `💳 ${pay}`, note?`💬 ${note}`:'',
+  ].filter(Boolean);
+  const text = lines.join('\n');
+  try { navigator.clipboard && navigator.clipboard.writeText(text); } catch(e){}
+  window.open(`https://t.me/share/url?url=${encodeURIComponent('oboiminsk.by')}&text=${encodeURIComponent(text)}`, '_blank');
+  toast('Текст заказа скопирован — отправьте его в Telegram');
+}
+
+function openInstruction(){
+  $('#modalRoot').innerHTML = `
+  <div class="modal-bg" onclick="if(event.target===this)closeModal()">
+    <div class="bg-card text-[#17191E] rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 md:p-8 relative">
+      <button onclick="closeModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-[#17191E] text-white" aria-label="Закрыть">✕</button>
+      <h3 class="font-display font-semibold text-xl mb-5 pr-10">Инструкция по наклеиванию виниловых фотообоев на флизелиновой основе</h3>
+      <h4 class="font-semibold mb-2">Необходимые условия для поклейки:</h4>
+      <ol class="list-decimal ml-5 space-y-2 text-sm text-[#4A4D55] mb-5">
+        <li>Поверхность (стена) должна быть чистой, сухой, иметь однородное цветовое покрытие. Слабые штукатурные покрытия, отслаивающиеся части старых лакокрасочных покрытий, масляная краска, остатки старых обоев и шероховатости должны быть удалены; выбоины и трещины следует зашпатлевать.</li>
+        <li>Температура воздуха в помещении во время работ: от +15°C до +25°C. Не допускаются сквозняки во время поклейки и в течение 24 часов после неё.</li>
+        <li><b class="text-brand">Важно осмотреть фотообои</b> на наличие дефектов (расслоение, масляные пятна, разрывы) <b class="text-brand">до начала оклейки</b>. При наличии дефектов детали считать бракованными. К поклеенным на стену фотообоям претензии не принимаются.</li>
+      </ol>
+      <h4 class="font-semibold mb-2">Порядок проведения работ:</h4>
+      <ol class="list-decimal ml-5 space-y-2 text-sm text-[#4A4D55]">
+        <li>Тщательно измерьте стену, снимите плинтусы.</li>
+        <li>Выложите рисунок в соответствии с исходным изображением на этикетке.</li>
+        <li>С помощью карандаша, уровня и рулетки разметьте стену для нужного количества полос.</li>
+        <li>Используйте клей для флизелиновых обоев, размешайте по инструкции производителя.</li>
+        <li>Нанесите клей щёткой прямо на стену (не на фотообои). Пористую стену заранее загрунтуйте.</li>
+        <li>Наклейка полотен производится встык. Разглаживайте роликом от центра к краям. Клей наносится на стену на ширину 1–2 полос.</li>
+        <li>В завершение удалите острым ножом излишки полотна и прикрепите плинтусы.</li>
+        <li>После завершения работ очистите инструмент водой.</li>
+      </ol>
+    </div>
+  </div>`;
+}
+function closeModal(){ $('#modalRoot').innerHTML = ''; }
+
+/* ============================================================
+   РОУТЕР
+   ============================================================ */
+function render(){
+  const hash = location.hash || '#/';
+  const parts = hash.slice(2).split('/').filter(Boolean); // '#/p/7875' -> ['p','7875']
+  const app = $('#app');
+  let html = '';
+  if(parts.length===0) html = pageHome();
+  else if(parts[0]==='catalog') html = pageCatalog(parts[1]);
+  else if(parts[0]==='p') html = pageProduct(parts[1]);
+  else if(parts[0]==='cart') html = pageCart();
+  else if(parts[0]==='checkout') html = pageCheckout();
+  else if(parts[0]==='preview') html = pagePreview();
+  else if(parts[0]==='about') html = pageAbout();
+  else if(parts[0]==='delivery') html = pageDelivery();
+  else if(parts[0]==='reviews') html = pageReviews();
+  else html = pageHome();
+  app.innerHTML = html;
+  window.scrollTo({top:0});
+  if(parts[0]==='catalog') renderCatalogGrid(parts[1]||'');
+  bindCalc();
+  applyPreview();
+  const delRadios = document.querySelectorAll('input[name=fDel]');
+  delRadios.forEach(r=>r.addEventListener('change', ()=>{
+    $('#addrWrap').classList.toggle('hidden', !r.value.includes('Белпочта') || !r.checked);
+  }));
+  $('#mobileNav').classList.add('hidden');
+}
+
+window.addEventListener('hashchange', render);
+$('#burger').addEventListener('click', ()=> $('#mobileNav').classList.toggle('hidden'));
+
+/* Hero slideshow */
+setInterval(()=>{
+  const slides = document.querySelectorAll('.wall-slide');
+  if(!slides.length) return;
+  let idx = [...slides].findIndex(s=>s.classList.contains('active'));
+  slides[idx].classList.remove('active');
+  slides[(idx+1)%slides.length].classList.add('active');
+}, 4500);
+
+render();
+Cart.badge();
+</script>
+</body>
+</html>
