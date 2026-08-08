@@ -13,6 +13,7 @@
 <meta property="og:url" content="https://oboiminsk.by/">
 <meta property="og:locale" content="ru_BY">
 <meta name="theme-color" content="#0F1013">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23D22B2B' stroke-width='4'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23fff'/%3E%3C/svg%3E">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -220,6 +221,9 @@ tailwind.config = {
   </div>
 </footer>
 
+<button id="toTop" class="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-brand text-white shadow-lg flex items-center justify-center opacity-0 pointer-events-none transition-opacity" aria-label="Наверх">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
 <div id="toast" class="glass border border-line rounded-xl px-5 py-3 text-sm"></div>
 <div id="modalRoot"></div>
 <script>
@@ -236,9 +240,18 @@ const CONFIG = {
   PRODUCTION_DAYS: 'от 3 до 7 рабочих дней',
 };
 
-/* Демо-каталог. Картинки хотлинкнуты со старого сайта — заменить на свои. */
+/* ============================================================
+   ДАННЫЕ КАТАЛОГА
+   Эти массивы — ЗАГЛУШКА (демо). На боевом сайте они
+   автоматически заменяются содержимым файлов:
+     • categories.json  — список категорий
+     • products.json    — список товаров (50+ позиций)
+     • reviews.json     — отзывы
+   Если файлов нет — показываются демо-данные ниже.
+   Схема см. в конце файла и в README.
+   ============================================================ */
 const IMG = 'https://oboiminsk.by/images/';
-const CATEGORIES = [
+let CATEGORIES = [
   { id:'children', name:'Для детской', img: IMG+'stories/virtuemart/category/resized/_________________4f7435da766da_x250.jpg' },
   { id:'maps', name:'Детские карты мира', img: IMG+'Детская_карта_категории.jpg' },
   { id:'leaves', name:'Листья и перья', img: IMG+'stories/virtuemart/category/resized/Фотообои_листья_и_перья_сайт.jpg' },
@@ -267,7 +280,7 @@ const TEXTURES = [
   {name:'Крупный песок', cls:'tex-sand'},
 ];
 
-const PRODUCTS = [
+let PRODUCTS = [
   { id:'7875', name:'Вид на Нью-Йорк', cat:'city', base:'На флизелиновой основе с виниловым покрытием', img: IMG+'stories/virtuemart/category/resized/_____________4f74355c14547_x250.jpg', popular:true },
   { id:'n2016', name:'De-Art Море и пляж N2-016', cat:'sea', base:'На флизелиновой основе с виниловым покрытием', img: IMG+'stories/virtuemart/category/resized/_________________4f74373f2661d_x250.jpg', popular:true },
   { id:'n4509', name:'De-Art Листья пальмы фреска-15', cat:'leaves', base:'На флизелиновой основе', img: IMG+'stories/virtuemart/category/resized/Фотообои_листья_и_перья_сайт.jpg', popular:true },
@@ -281,6 +294,31 @@ const PRODUCTS = [
   { id:'n3501', name:'De-Art Нежный сад N3-501', cat:'leaves', base:'На флизелиновой основе', img: IMG+'katalog_fotooboev_s_dizajnerskimi_syuzhetami.jpg', popular:false },
   { id:'xxl4006', name:'Federstern XXL4-006', cat:'bedroom', base:'Флизелиновые', img: IMG+'stories/virtuemart/category/resized/Фотообои XXL4-006 Federstern в интерьере_x250.jpg', popular:false },
 ];
+
+let REVIEWS = []; // подтягивается из reviews.json
+
+/* Инлайн-заглушка на случай, если фото не загрузилось (чтобы карточка не была пустой) */
+const PLACEHOLDER = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
+  `<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300'>
+   <rect width='100%' height='100%' fill='#E7E3DB'/>
+   <g fill='#B9B2A5' font-family='sans-serif' text-anchor='middle'>
+     <text x='200' y='150' font-size='22'>OboiMinsk.by</text>
+     <text x='200' y='178' font-size='13'>фото скоро появится</text>
+   </g></svg>`);
+
+/* Загрузка внешних данных (работает на GitHub Pages / https, не на file://) */
+async function loadData(){
+  const tryJson = async (url) => {
+    try { const r = await fetch(url, {cache:'no-store'}); if(!r.ok) return null; return await r.json(); }
+    catch(e){ return null; }
+  };
+  const [cats, prods, revs] = await Promise.all([
+    tryJson('categories.json'), tryJson('products.json'), tryJson('reviews.json')
+  ]);
+  if(Array.isArray(cats) && cats.length) CATEGORIES = cats;
+  if(Array.isArray(prods) && prods.length) PRODUCTS = prods;
+  if(Array.isArray(revs)) REVIEWS = revs;
+}
 
 /* ============================================================
    УТИЛИТЫ
@@ -394,7 +432,7 @@ function pageHome(){
         ${CATEGORIES.map(c=>`
           <a href="#/catalog/${c.id}" class="p-card group bg-card rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow">
             <div class="aspect-[4/3] overflow-hidden bg-[#E7E3DB]">
-              <img src="${c.img}" alt="${esc(c.name)}" loading="lazy" class="w-full h-full object-cover" onerror="this.style.display='none'">
+              <img src="${c.img}" alt="${esc(c.name)}" loading="lazy" class="w-full h-full object-cover" onerror="this.onerror=null;this.src=PLACEHOLDER">
             </div>
             <div class="p-3.5 font-medium text-sm group-hover:text-brand transition-colors">${esc(c.name)}</div>
           </a>`).join('')}
@@ -425,7 +463,7 @@ function pageHome(){
           </div>
           <div class="grid grid-cols-3 gap-3">
             ${[CATEGORIES.find(c=>c.id==='sea'),CATEGORIES.find(c=>c.id==='city'),CATEGORIES.find(c=>c.id==='flowers'),CATEGORIES.find(c=>c.id==='nature'),CATEGORIES.find(c=>c.id==='3d'),CATEGORIES.find(c=>c.id==='leaves')].map(c=>`
-              <div class="aspect-square rounded-xl overflow-hidden bg-coal"><img src="${c.img}" alt="" loading="lazy" class="w-full h-full object-cover" onerror="this.style.display='none'"></div>`).join('')}
+              <div class="aspect-square rounded-xl overflow-hidden bg-coal"><img src="${c.img}" alt="" loading="lazy" class="w-full h-full object-cover" onerror="this.onerror=null;this.src=PLACEHOLDER"></div>`).join('')}
           </div>
         </div>
       </div>
@@ -479,7 +517,7 @@ function cardProduct(p){
   return `
   <a href="#/p/${p.id}" class="p-card group bg-card rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow">
     <div class="aspect-[4/3] overflow-hidden bg-[#E7E3DB]">
-      <img src="${p.img}" alt="${esc(p.name)}" loading="lazy" class="w-full h-full object-cover" onerror="this.style.display='none'">
+      <img src="${p.img}" alt="${esc(p.name)}" loading="lazy" class="w-full h-full object-cover" onerror="this.onerror=null;this.src=PLACEHOLDER">
     </div>
     <div class="p-4">
       <div class="font-medium text-sm md:text-base leading-snug group-hover:text-brand transition-colors">Фотообои ${esc(p.name)}</div>
@@ -553,7 +591,7 @@ function pageProduct(id){
 
       <div class="bg-card rounded-2xl overflow-hidden shadow-sm mb-6">
         <div class="aspect-[16/9] bg-[#E7E3DB]">
-          <img src="${p.img}" alt="${esc(p.name)}" class="w-full h-full object-cover" onerror="this.style.display='none'">
+          <img src="${p.img}" alt="${esc(p.name)}" class="w-full h-full object-cover" onerror="this.onerror=null;this.src=PLACEHOLDER">
         </div>
         <div class="p-5 flex flex-wrap gap-x-8 gap-y-2 text-sm">
           <div><span class="text-[#8A8D96]">Артикул:</span> <b>${esc(p.id)}</b></div>
@@ -626,7 +664,7 @@ function pageCart(){
         ${items.map((it,i)=>`
         <div class="bg-card rounded-xl shadow-sm p-4 flex gap-4 items-center">
           <div class="w-20 h-20 rounded-lg overflow-hidden bg-[#E7E3DB] shrink-0">
-            <img src="${it.img}" alt="" class="w-full h-full object-cover" onerror="this.style.display='none'">
+            <img src="${it.img}" alt="" class="w-full h-full object-cover" onerror="this.onerror=null;this.src=PLACEHOLDER">
           </div>
           <div class="flex-1 min-w-0">
             <div class="font-medium leading-snug">${esc(it.name)}</div>
@@ -850,14 +888,25 @@ function pageDelivery(){
 }
 
 function pageReviews(){
+  const stars = n => '★★★★★☆☆☆☆☆'.slice(5-Math.min(5,n||5), 10-Math.min(5,n||5));
+  const list = REVIEWS.length ? `
+    <div class="grid sm:grid-cols-2 gap-4 text-left">
+      ${REVIEWS.map(r=>`
+        <div class="bg-card rounded-2xl shadow-sm p-5">
+          <div class="text-brand text-sm mb-2">${stars(r.rating)}</div>
+          <p class="text-[#17191E] leading-relaxed">${esc(r.text||'')}</p>
+          <div class="mt-3 text-sm text-[#8A8D96]">${esc(r.name||'Покупатель')}${r.date?` · ${esc(r.date)}`:''}</div>
+        </div>`).join('')}
+    </div>` : `
+    <div class="bg-card rounded-2xl shadow-sm p-10">
+      <p class="text-[#8A8D96] mb-6">Здесь появятся реальные отзывы покупателей — фото работ и оценки. Раздел наполняется.</p>
+      <a href="#/catalog" class="btn btn-brand">Смотреть каталог</a>
+    </div>`;
   return `
   <section class="showroom min-h-screen py-12">
-    <div class="max-w-3xl mx-auto px-4 text-center">
-      <h1 class="font-display font-semibold text-2xl md:text-3xl mb-6">Отзывы</h1>
-      <div class="bg-card rounded-2xl shadow-sm p-10">
-        <p class="text-[#8A8D96] mb-6">Сюда подтянем реальные отзывы покупателей — фото работ и оценки. Пока раздел наполняется, работы можно посмотреть в наших соцсетях.</p>
-        <a href="https://www.instagram.com/" target="_blank" rel="noopener" class="btn btn-ghost-dark">Фото наших работ</a>
-      </div>
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <h1 class="font-display font-semibold text-2xl md:text-3xl mb-8">Отзывы</h1>
+      ${list}
     </div>
   </section>`;
 }
@@ -995,8 +1044,18 @@ setInterval(()=>{
   slides[(idx+1)%slides.length].classList.add('active');
 }, 4500);
 
-render();
+/* Back to top */
+const toTop = $('#toTop');
+window.addEventListener('scroll', ()=>{
+  toTop.classList.toggle('opacity-0', window.scrollY < 500);
+  toTop.classList.toggle('pointer-events-none', window.scrollY < 500);
+});
+toTop.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+
+/* СТАРТ: сначала пробуем внешние данные, затем рендер */
 Cart.badge();
+render();
+loadData().then(()=>{ render(); }).catch(()=>{});
 </script>
 </body>
 </html>
