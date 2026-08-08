@@ -1,0 +1,18 @@
+[
+  { "id": "children",  "name": "Для детской",         "img": "images/cat/children.jpg" },
+  { "id": "maps",      "name": "Детские карты мира",   "img": "images/cat/maps.jpg" },
+  { "id": "leaves",    "name": "Листья и перья",       "img": "images/cat/leaves.jpg" },
+  { "id": "bedroom",   "name": "Для спальни",          "img": "images/cat/bedroom.jpg" },
+  { "id": "living",    "name": "Для гостиной",         "img": "images/cat/living.jpg" },
+  { "id": "kitchen",   "name": "Для кухни",            "img": "images/cat/kitchen.jpg" },
+  { "id": "design",    "name": "Дизайнерские сюжеты",  "img": "images/cat/design.jpg" },
+  { "id": "3d",        "name": "3Д фотообои",          "img": "images/cat/3d.jpg" },
+  { "id": "flowers",   "name": "Цветы",                "img": "images/cat/flowers.jpg" },
+  { "id": "oldcity",   "name": "Старый город / Ретро", "img": "images/cat/oldcity.jpg" },
+  { "id": "city",      "name": "Современный город",    "img": "images/cat/city.jpg" },
+  { "id": "window",    "name": "Виды из окна",         "img": "images/cat/window.jpg" },
+  { "id": "sea",       "name": "Море и пляжи",         "img": "images/cat/sea.jpg" },
+  { "id": "nature",    "name": "Природа",              "img": "images/cat/nature.jpg" },
+  { "id": "stone",     "name": "Мрамор / камень",      "img": "images/cat/stone.jpg" },
+  { "id": "abstract",  "name": "Абстракции",           "img": "images/cat/abstract.jpg" }
+]

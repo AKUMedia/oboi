@@ -1,0 +1,26 @@
+[
+  {
+    "id": "7875",
+    "name": "Вид на Нью-Йорк",
+    "cat": "city",
+    "base": "На флизелиновой основе с виниловым покрытием",
+    "img": "images/products/7875.jpg",
+    "popular": true
+  },
+  {
+    "id": "n2016",
+    "name": "Море и пляж N2-016",
+    "cat": "sea",
+    "base": "На флизелиновой основе с виниловым покрытием",
+    "img": "images/products/n2016.jpg",
+    "popular": true
+  },
+  {
+    "id": "n3005",
+    "name": "Ирисы фреска N3-005",
+    "cat": "flowers",
+    "base": "На флизелиновой основе",
+    "img": "images/products/n3005.jpg",
+    "popular": false
+  }
+]
